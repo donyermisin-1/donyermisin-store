@@ -55,8 +55,9 @@ function translate(lang){if(active==='morse')walkText(n=>{if(n.__original!==unde
 function walkText(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement.closest('select,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});let n;while(n=w.nextNode())fn(n)}
 const language=document.getElementById('language');language.value=localStorage.getItem('donyermisin-store-language')||'en';language.addEventListener('change',()=>translate(language.value));translate(language.value);
   </script>
-<script type="module" src="./account.js"></script>
+<script type="module" src="./account.js?v=2"></script>
 </body>
 </html>
+
 
 
