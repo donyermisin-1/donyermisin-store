@@ -5,6 +5,6 @@ export const firebaseConfig = {
   appId: "1:682120792556:web:bf971532681b9c177f18c9"
 };
 
-// Keep false until a parent/guardian has reviewed privacy, allowed domains,
-// email verification, and the site's account/privacy information.
-export const enablePublicAccounts = false;
+// Public account sign-in is enabled. Set false to disable account flows.
+// Never put Firebase Admin service-account keys or OAuth client secrets here.
+export const enablePublicAccounts = true;
