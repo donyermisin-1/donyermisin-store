@@ -13,6 +13,6 @@ Custom domain DNS and Pages domain configuration are intentionally left for the 
 ## Accounts and database
 This static website does not collect accounts or credentials. GitHub Pages only serves static files; a real account system needs a separate managed authentication and database service, secure access policies, and privacy review.
 
-## Optional account setup
+## Accounts
 
-Firebase authentication and private Firestore rules are scaffolded but public sign-up is disabled by default. See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) before enabling it.
+The Firebase authentication scaffold is disabled. This site does not currently collect account details or credentials. Do not enable sign-in until Firebase, database rules, privacy notices, and appropriate legal review are complete.

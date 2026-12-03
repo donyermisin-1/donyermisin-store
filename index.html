@@ -6,9 +6,7 @@
   <meta name="theme-color" content="#101114">
   <meta name="description" content="Currently selling nothing, and probably won't sell anything.">
   <title>donyermisin.store — nothing for sale</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="legal.css">
   <style>
     :root{--bg:#101114;--ink:#f4f3ef;--muted:#a2a3a9;--line:rgba(255,255,255,.1);--lime:#d4ff70;--purple:#a995ff;--mono:'DM Mono',monospace;--sans:'Manrope','Noto Sans SC','Noto Sans Arabic',system-ui,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 4%,rgba(150,127,255,.12),transparent 35%),radial-gradient(ellipse at 0% 50%,rgba(212,255,112,.055),transparent 30%)}
@@ -38,7 +36,7 @@
   <div class="ticker" aria-hidden="true"><div class="ticker-inner"><span>NOTHING FOR SALE <b>✳</b></span><span>NO PRESSURE <b>✳</b></span><span>EMPTY BY DESIGN <b>✳</b></span><span>JUST VIBES <b>✳</b></span><span>NOTHING FOR SALE <b>✳</b></span><span>NO PRESSURE <b>✳</b></span><span>EMPTY BY DESIGN <b>✳</b></span><span>JUST VIBES <b>✳</b></span></div></div>
   <div class="wrap"><section id="shelves"><div class="section-head"><div><div class="mono" id="section-label">01 / THE INVENTORY</div><h2 id="section-title">Yep. Still nothing.</h2></div><p id="section-lead">A very small shop with a very honest inventory. No fake listings, no mystery checkout.</p></div><div class="shelves"><article class="empty-card"><div class="empty-copy"><span class="tiny-tag" id="inventory-tag">0 PRODUCTS · 0 CHECKOUTS</span><h3 id="empty-title">The shelves are taking a break.</h3><p id="empty-copy">Maybe something will show up someday. Maybe it won't. Either way, there is absolutely nothing to buy right now.</p></div><div class="empty-glyph" aria-hidden="true">✳</div></article><article class="note-card"><div><div class="note-mark">✳</div><h3 id="note-title">No big shop plans.</h3><p id="note-copy">This is mostly a playful corner of the internet wearing a tiny store sign. That's the whole story.</p></div><div class="mono" id="note-foot">NO CART · NO CHECKOUT · NO DRAMA</div></article></div></section>
     <section class="home-link"><div class="home-box"><div><div class="mono" id="home-kicker">THE REST OF THE INTERNET</div><h2 id="home-title">Wanna see my actual site?</h2></div><a class="home-button" href="https://donyermisin.com/" id="home-button">Visit donyermisin ↗</a></div></section></div>
-  <div class="wrap"><footer><span id="footer">© <span id="year"></span> donyermisin.store · BUILT FOR THE BIT</span><div class="socials"><a href="https://donyermisin.com/" id="footer-home">PERSONAL SITE ↗</a><a href="#home" id="top">BACK TO TOP ↑</a></div></footer></div>
+  <div class="wrap"><footer><span id="footer">© <span id="year"></span> donyermisin.store · BUILT FOR THE BIT</span><div class="socials"><a href="terms.html">TERMS</a><a href="privacy.html">PRIVACY</a><a href="#" data-cookie-settings>COOKIE SETTINGS</a><a href="https://donyermisin.com/" id="footer-home">PERSONAL SITE ↗</a><a href="#home" id="top">BACK TO TOP ↑</a></div></footer></div>
   <script>
 const copy={
  en:{nav:'PERSONAL SITE ↗',eyebrow:'<span class="dot"></span> STORE NO. 001 / EMPTY BY DESIGN',hero:'Currently selling<br><em>nothing.</em><br>And probably won\'t<br>sell anything.',intro:'There are no products in the shop right now. Honestly, that\'s probably how it\'ll stay.',browse:'See the empty shelves <span aria-hidden="true">↘</span>',about:'Back to my site&nbsp; →',status:'SHOP STATUS: EMPTY',statusSub:'NOT A BUG. THE WHOLE PLAN.',count:'0 ITEMS',countSub:'NOTHING TO CHECK OUT',ticker:['NOTHING FOR SALE','NO PRESSURE','EMPTY BY DESIGN','JUST VIBES'],sectionLabel:'01 / THE INVENTORY',sectionTitle:'Yep. Still nothing.',sectionLead:'A very small shop with a very honest inventory. No fake listings, no mystery checkout.',inventory:'0 PRODUCTS · 0 CHECKOUTS',emptyTitle:'The shelves are taking a break.',emptyCopy:'Maybe something will show up someday. Maybe it won\'t. Either way, there is absolutely nothing to buy right now.',noteTitle:'No big shop plans.',noteCopy:'This is mostly a playful corner of the internet wearing a tiny store sign. That\'s the whole story.',noteFoot:'NO CART · NO CHECKOUT · NO DRAMA',homeKicker:'THE REST OF THE INTERNET',homeTitle:'Wanna see my actual site?',homeButton:'Visit donyermisin ↗',footer:'© <span id="year"></span> donyermisin.store · BUILT FOR THE BIT',footerHome:'PERSONAL SITE ↗',top:'BACK TO TOP ↑'},
@@ -56,6 +54,7 @@ function walkText(fn){const w=document.createTreeWalker(document.body,NodeFilter
 const language=document.getElementById('language');language.value=localStorage.getItem('donyermisin-store-language')||'en';language.addEventListener('change',()=>translate(language.value));translate(language.value);
   </script>
 <script type="module" src="./account.js?v=2"></script>
+  <script src="consent.js" defer></script>
 </body>
 </html>
 
