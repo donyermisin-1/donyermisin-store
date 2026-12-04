@@ -9,5 +9,5 @@ export const firebaseConfig = {
 // Never put Firebase Admin service-account keys or OAuth client secrets here.
 export const enablePublicAccounts = true;
 
-// Turn on only after Firebase Authentication's oidc.discord provider is configured.
-export const enableDiscordLogin = false;
+// Requires Firebase Authentication provider ID: oidc.discord.
+export const enableDiscordLogin = true;
