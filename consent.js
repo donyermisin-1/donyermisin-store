@@ -1,35 +1,49 @@
 (() => {
+  const STORAGE_KEY = 'donyermisin-cookie-choice-v1';
+  const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
   const messages = {
-    en: { title:'Cookie choices', body:'This site sets or reads no cookies, and uses no analytics or ad tracking. Account sign-in may use separate browser storage after you choose Continue (not cookies). Your choice is not saved, so this notice returns next visit.', yes:'Accept optional cookies', no:'Reject optional cookies' },
-    de: { title:'Cookie-Auswahl', body:'Diese Website setzt oder liest keine Cookies und verwendet keine Analyse- oder Werbe-Tracker. Die Konto-Anmeldung kann nach deiner Zustimmung separaten Browser-Speicher verwenden (keine Cookies). Deine Wahl wird nicht gespeichert; dieser Hinweis erscheint beim nächsten Besuch erneut.', yes:'Optionale Cookies akzeptieren', no:'Optionale Cookies ablehnen' },
-    tr: { title:'Çerez tercihleri', body:'Bu site çerez ayarlamaz veya okumaz; analiz ya da reklam takibi de kullanmaz. Hesap girişi, Devam etmeyi seçtikten sonra ayrı tarayıcı depolaması kullanabilir (çerez değil). Tercihin kaydedilmez ve bildirim sonraki ziyarette yeniden görünür.', yes:'İsteğe bağlı çerezleri kabul et', no:'İsteğe bağlı çerezleri reddet' },
-    zh: { title:'Cookie 选择', body:'本网站不会设置或读取 Cookie，也不使用分析或广告跟踪。你选择继续登录后，账户功能可能使用单独的浏览器存储（不是 Cookie）。你的选择不会保存；下次访问会再次显示此提示。', yes:'接受可选 Cookie', no:'拒绝可选 Cookie' },
-    ar: { title:'خيارات ملفات تعريف الارتباط', body:'لا يضع هذا الموقع ملفات تعريف ارتباط ولا يقرأها، ولا يستخدم التحليلات أو التتبع الإعلاني. قد يستخدم تسجيل الدخول تخزينًا منفصلًا في المتصفح بعد اختيار المتابعة (وليس ملفات ارتباط). لا يُحفظ اختيارك وسيظهر الإشعار مجددًا في الزيارة القادمة.', yes:'قبول ملفات الارتباط الاختيارية', no:'رفض ملفات الارتباط الاختيارية' },
-    morse: { title:'-.-. --- --- -.- .. . / -.-. .... --- .. -.-. . ...', body:'- .... .. ... / ... .. - . / -.-. --- -.. . / ..- ... . ... / -. --- / -.-. --- --- -.- .. . ... / -. --- .-- .-.-.- / -.-- --- ..- .-. / -.-. .... --- .. -.-. . / .. ... / -. --- - / ... .- ...- . -.. .-.-.-', yes:'.- -.-. -.-. . .--. - / --- .--. - .. --- -. .- .-.. / -.-. --- --- -.- .. . ...', no:'.-. . .--- . -.-. - / --- .--. - .. --- -. .- .-.. / -.-. --- --- -.- .. . ...' }
+    en:{title:'Cookie choices',body:'This site does not use optional cookies or tracking right now. Your choice is saved only in this browser for 180 days so we will not ask again on refresh. This site cannot read cookies from other websites.',yes:'Accept optional cookies',no:'Reject optional cookies'},
+    de:{title:'Cookie-Auswahl',body:'Diese Website verwendet derzeit keine optionalen Cookies oder Tracker. Deine Auswahl wird 180 Tage nur in diesem Browser gespeichert, damit die Abfrage beim Neuladen nicht erneut erscheint. Diese Website kann keine Cookies anderer Websites lesen.',yes:'Optionale Cookies akzeptieren',no:'Optionale Cookies ablehnen'},
+    tr:{title:'Çerez tercihleri',body:'Bu site şu anda isteğe bağlı çerez veya takip aracı kullanmıyor. Seçimin yalnızca bu tarayıcıda 180 gün saklanır; sayfayı yenileyince tekrar sorulmaz. Bu site başka web sitelerinin çerezlerini okuyamaz.',yes:'İsteğe bağlı çerezleri kabul et',no:'İsteğe bağlı çerezleri reddet'},
+    zh:{title:'Cookie 选择',body:'本网站目前不使用可选 Cookie 或跟踪工具。你的选择只保存在此浏览器中 180 天，刷新时不会再次询问。本网站无法读取其他网站的 Cookie。',yes:'接受可选 Cookie',no:'拒绝可选 Cookie'},
+    ar:{title:'خيارات ملفات تعريف الارتباط',body:'لا يستخدم هذا الموقع حاليًا ملفات تعريف ارتباط اختيارية أو أدوات تتبع. يُحفظ اختيارك في هذا المتصفح فقط لمدة 180 يومًا حتى لا يُطلب منك مجددًا عند التحديث. لا يستطيع هذا الموقع قراءة ملفات تعريف الارتباط لمواقع أخرى.',yes:'قبول ملفات الارتباط الاختيارية',no:'رفض ملفات الارتباط الاختيارية'}
   };
+  const morse = {a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','?':'..--..','.':'.-.-.-',',':'--..--'};
+  const toMorse = text => Array.from(text.toLowerCase(), c => c === ' ' ? ' / ' : morse[c] || c).join('');
   let panel;
-  let choice = null;
   const currentLanguage = () => document.getElementById('language')?.value === 'morse' ? 'morse' : (document.getElementById('language')?.value || document.documentElement.lang || 'en').slice(0,2);
-  function render() {
-    const t = messages[currentLanguage()] || messages.en;
+  function copy() {
+    const lang = currentLanguage();
+    if (lang === 'morse') return Object.fromEntries(Object.entries(messages.en).map(([key,value]) => [key,toMorse(value)]));
+    return messages[lang] || messages.en;
+  }
+  function saveChoice(allowed) {
+    const record = { choice: allowed ? 'accepted' : 'rejected', expiresAt: Date.now() + MAX_AGE };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(record)); } catch (_) { /* Keep this choice for the current page if storage is unavailable. */ }
+    window.siteCookieConsent = allowed;
+    window.dispatchEvent(new CustomEvent('site-cookie-consent-change', { detail: { allowed } }));
+    panel.hidden = true;
+  }
+  function render(show = false) {
+    const t = copy();
     panel.innerHTML = `<div class="consent-copy"><strong>${t.title}</strong><p>${t.body}</p></div><div class="consent-actions"><button type="button" data-choice="accept">${t.yes}</button><button type="button" data-choice="reject">${t.no}</button></div>`;
-    panel.hidden = false;
-    panel.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
-      choice = button.dataset.choice === 'accept';
-      window.siteCookieConsent = choice;
-      window.dispatchEvent(new CustomEvent('site-cookie-consent-change', { detail: { allowed: choice } }));
-      panel.hidden = true;
-    }));
+    if (show) panel.hidden = false;
+    panel.querySelectorAll('button').forEach(button => button.addEventListener('click', () => saveChoice(button.dataset.choice === 'accept')));
   }
   document.addEventListener('DOMContentLoaded', () => {
-    window.siteCookieConsent = null;
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) { saved = null; }
+    const valid = saved && ['accepted','rejected'].includes(saved.choice) && Number(saved.expiresAt) > Date.now();
+    if (!valid) { try { localStorage.removeItem(STORAGE_KEY); } catch (_) {} }
+    window.siteCookieConsent = valid ? saved.choice === 'accepted' : null;
     panel = document.createElement('aside');
     panel.className = 'consent-panel';
     panel.setAttribute('aria-label', 'Cookie choices');
     panel.setAttribute('role', 'region');
+    panel.hidden = valid;
     document.body.append(panel);
     render();
-    document.querySelectorAll('[data-cookie-settings]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); render(); }));
-    window.addEventListener('site-language-change', render);
+    document.querySelectorAll('[data-cookie-settings]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); render(true); }));
+    window.addEventListener('site-language-change', () => { if (!panel.hidden) render(); });
   });
 })();

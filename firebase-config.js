@@ -8,3 +8,6 @@ export const firebaseConfig = {
 // Public account sign-in is enabled. Set false to disable account flows.
 // Never put Firebase Admin service-account keys or OAuth client secrets here.
 export const enablePublicAccounts = true;
+
+// Turn on only after Firebase Authentication's oidc.discord provider is configured.
+export const enableDiscordLogin = false;
